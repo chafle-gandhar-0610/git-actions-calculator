@@ -1,0 +1,23 @@
+name: "Java Calulator Github Action"
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java-version: ["17","21"]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ matrix.java-version }}
+          distribution: 'temurin'
+          
+      - name: Install dependencies
+        run: javac src/*.java
+        
+      - name: Run tests
+        run : java -ea -cp src Test
